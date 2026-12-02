@@ -19,7 +19,7 @@ Quien lee y comprueba los papeles dentro de Kontrol se llama Teresa, la administ
 - Calcula el escandallo de cada plato con el precio del último albarán, sin IVA.
 - Lleva el almacén con recuentos hechos con el móvil y calcula la merma entre dos recuentos.
 - Trae las ventas de la caja: conectada, por correo, con un Excel o con la foto del cierre de caja.
-- Guarda la ficha de cada persona del equipo, con su contrato y sus nóminas, y lleva horarios, vacaciones y bajas.
+- Guarda la ficha de cada persona del equipo, con su contrato y sus nóminas, y lleva horarios, vacaciones, bajas y los fichajes, con una tablet en el local.
 
 ## Qué no hace
 
@@ -38,14 +38,14 @@ Al mes, sin IVA y sin permanencia. Un papel es una factura o un albarán.
 
 - Paquete Teresa, 119 €: lectura de facturas y albaranes, avisos de errores y cambios de precio, cuadre de facturas con albaranes y lo de la gestoría. Hasta 150 papeles al mes y 1 persona con acceso.
 - Teresa + Operaciones, 199 €: todo lo anterior más escandallo, margen del mes, pedidos a proveedores y almacén. Hasta 350 papeles al mes y 3 personas con acceso.
-- Paquete Full, 263 €: todo lo anterior más horarios, vacaciones y bajas de todo el equipo. Hasta 700 papeles al mes y personas con acceso sin límite.
+- Paquete Full, 263 €: todo lo anterior más horarios, fichajes con una tablet en el local, vacaciones y bajas de todo el equipo. Hasta 700 papeles al mes y personas con acceso sin límite.
 
 ## Páginas
 
 - [Escandallos](https://kontrolapp.es/escandallos/): el coste de cada plato y lo que deja, con el precio del último albarán.
 - [Facturas y albaranes](https://kontrolapp.es/facturas-y-albaranes/): se digitalizan con una foto, con aviso de los errores en el precio y lo de la gestoría listo.
 - [Almacén y merma](https://kontrolapp.es/almacen-y-merma/): recuentos con el móvil, lo que debería quedar y cómo se calcula la merma.
-- [Personal y nóminas](https://kontrolapp.es/personal-y-nominas/): la ficha de cada persona con su contrato y sus nóminas, horarios, vacaciones y bajas, y lo que cuesta cada empleado.
+- [Personal y nóminas](https://kontrolapp.es/personal-y-nominas/): la ficha de cada persona con su contrato y sus nóminas, horarios, fichajes, vacaciones y bajas, y lo que cuesta cada empleado.
 - [Ventas y cierres de caja](https://kontrolapp.es/ventas-y-cierres-de-caja/): las formas de traer las ventas de la caja, también con la foto del cierre de caja.
 - [Restaurantes y bares](https://kontrolapp.es/restaurantes-y-bares/): Kontrol en hostelería.
 - [Tiendas](https://kontrolapp.es/tiendas/): Kontrol en el comercio, también con recargo de equivalencia.
