@@ -48,7 +48,9 @@ services:
       - traefik.http.middlewares.kweb-freno.ratelimit.average=60
       - traefik.http.middlewares.kweb-freno.ratelimit.burst=120
       - traefik.http.middlewares.kweb-freno.ratelimit.period=1s
-      - traefik.http.middlewares.kweb-freno.ratelimit.sourcecriterion.ipstrategy.depth=1
+      # ⚠️ SIN `ipstrategy.depth` (SEGURIDAD_Reglas, sección 5). Con depth=1, Traefik mira x-forwarded-for, que delante de
+      # internet aún no existe, y TODOS los visitantes caían en el mismo cubo: con varias visitas a la vez, 429 para todos.
+      # La dirección de la conexión ya es la del visitante. (Quitado el 10-dic-2026.)
       # Las cabeceras de seguridad de siempre, desde el primer despliegue.
       - traefik.http.middlewares.kweb-cabeceras.headers.stsSeconds=31536000
       - traefik.http.middlewares.kweb-cabeceras.headers.frameDeny=true
