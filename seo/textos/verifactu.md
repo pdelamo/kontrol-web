@@ -9,7 +9,7 @@ enlaces:
   - /facturas-y-albaranes
   - /ventas-y-cierres-de-caja
   - /tiendas
-revisar: CADA MES (la última, el 18-nov-2026: siguen las fechas de 2027). Si sale una norma que las cambie (lo anunciado para 2028), cambiar las respuestas «¿Cuándo entra en vigor Verifactu?» y «¿Se ha aplazado Verifactu a 2028?», y `teresa-mundo.ts` de Kontrol.
+revisar: CADA MES (la última, el 14-dic-2026: RDL 43/2026, BOE-A-2026-24701, sin convalidar; la fecha sale del plazo b) del RD 238/2026). Mirar la votación del Congreso tras el 22-dic y en enero: si cae, vuelven el 1-ene-2027 y el 1-jul-2027 y hay que cambiar las respuestas «¿Cuándo entra en vigor Verifactu?» y «¿Se ha aplazado Verifactu a 2028?», y `teresa-mundo.ts` de Kontrol.
 ---
 
 Verifactu es la norma de Hacienda sobre los programas y los TPV con los que los negocios hacen sus facturas y tickets. No es asesoramiento fiscal: tu caso, con tu gestor.
@@ -31,10 +31,10 @@ Lee las que te llegan y las ventas de tu caja; que tu TPV cumpla depende de su f
 ## Preguntas frecuentes
 
 ### ¿Cuándo entra en vigor Verifactu?
-Según la ley vigente, tu programa o tu TPV tiene que cumplir antes del 1 de enero de 2027 si eres una sociedad y antes del 1 de julio de 2027 si eres autónomo.
+El 6 de octubre de 2028, igual para sociedades y autónomos. Para entonces, el programa o el TPV con el que haces facturas o tickets tiene que estar adaptado. Falta que el Congreso confirme el aplazamiento.
 
 ### ¿Se ha aplazado Verifactu a 2028?
-Todavía no. Hacienda anunció el 5 de octubre de 2026 que quiere retrasarlo a 2028, pero aún no es ley: valen las fechas de la ley vigente.
+Sí. Lo aplaza el Real Decreto-ley 43/2026, en vigor desde el 26 de noviembre de 2026. Si el Congreso no lo confirmara, volverían las fechas de 2027.
 
 ### ¿Kontrol cumple Verifactu?
 No le aplica, porque no hace facturas ni tickets. Cumplir le toca al programa o al TPV con el que los haces.
