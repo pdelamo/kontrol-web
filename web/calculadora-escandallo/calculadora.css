@@ -110,6 +110,21 @@
 .calculando .barra-movil.visible{transform:translateY(110%)}
 #hoja-escandallo{display:none}
 
+/* Cifras de miles (un cáterin, el azafrán): data-largo="1" desde 1.000,00 €, y "2" las que no caben de ningún modo y se parten.
+   La línea «ancha» baja lo que cuesta a su propio renglón y deja al precio el ancho entero. */
+.calc-coste[data-largo]{font-size:15px}
+.calc-grande b{min-width:0}
+.calc-grande b[data-largo]{font-size:36px}
+.calc-recomendado .calc-grande b[data-largo]{font-size:31px}
+.calc-grande b[data-largo="2"],.calc-recomendado .calc-grande b[data-largo="2"]{font-size:22px;line-height:1.2;letter-spacing:0}
+.calc-tira>span{min-width:0}
+.calc-tira b[data-largo]{font-size:16px}
+.calc [data-largo="2"],.calc-tira [data-largo="2"]{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.calc-datos dd[data-largo="2"]{text-align:right}
+@media (max-width:739px){
+  .calc-linea.ancha{grid-template-areas:"nombre nombre quitar" "cuanto precio precio" "coste coste coste"}
+}
+
 /* Móviles estrechos: lo que cuesta sube al lado del nombre, y la cantidad y el precio se reparten el ancho */
 @media (max-width:379px){
   .calc-tarjeta{padding-inline:12px}
@@ -119,6 +134,7 @@
   .calc-cabeza span:last-child{display:none}
   .calc .calc-cuanto input{padding-left:9px}
   .calc .calc-linea .calc-unidad{width:54px;padding-left:5px}
+  .calc-linea.ancha{grid-template-areas:"nombre nombre nombre quitar" "cuanto precio precio precio" "coste coste coste coste"}
 }
 @media (max-width:739px){
   .calc-mas .boton{flex:1 1 100%}
@@ -138,6 +154,7 @@
   .calc-linea{grid-template-areas:"nombre cuanto precio coste quitar";padding-block:8px}
   .calc .calc-linea .calc-nombre{font-weight:400}
   .calc .calc-linea.de-base .calc-nombre{font-weight:700}
+  .calc-linea.ancha{grid-template-columns:minmax(0,1fr) 148px 150px minmax(82px,auto) 34px}
   .calc .calc-cuanto .calc-unidad{width:66px}
   .calc-dos .calc-paso{width:190px}
   .calc-pie{grid-template-columns:1fr auto;align-items:center}

@@ -1,6 +1,6 @@
 ---
 slug: calculadora-escandallo
-title: Calculadora de escandallo gratis, con sus fondos | Kontrol
+title: Calculadora de escandallo gratis y sin registro | Kontrol
 description: Calcula lo que te cuesta cada ración, con su fondo y su salsa, lo que te deja y a cuánto venderla. Gratis, sin registro y sin dar tu correo.
 etiqueta: Gratis y sin registro
 h1: Calculadora de escandallo: lo que te cuesta un plato, con su fondo y su salsa

@@ -35,7 +35,7 @@
       var b = bases.filter(function (x) { return x.id === l.base; })[0];
       if (C.UNIDADES[b.unidad].base !== C.UNIDADES[l.unidad].base) l.unidad = b.unidad;
     });
-    return { v: 1, ejemplo: d.ejemplo === true, nombre: texto(d.nombre, 60), raciones: texto(d.raciones, 14), carta: texto(d.carta, 14),
+    return { v: 1, ejemplo: d.ejemplo === true, tocado: d.tocado === true, nombre: texto(d.nombre, 60), raciones: texto(d.raciones, 14), carta: texto(d.carta, 14),
       iva: texto(d.iva, 14), objetivo: texto(d.objetivo, 14), lineas: lineas, bases: bases };
   }
   function cargar() { try { return limpia(JSON.parse(localStorage.getItem(CLAVE))); } catch (e) { return null; } }
@@ -73,14 +73,14 @@
     return s;
   }
   function baseDe(id) { return st.bases.filter(function (b) { return b.id === id; })[0]; }
-  function nombreLinea(l, i) { return (l.base ? baseDe(l.base).nombre || "la base" : l.nombre) || "ingrediente " + (i + 1); }
+  function nombreLinea(l, i) { return (l.base ? baseDe(l.base).nombre || "el fondo o la salsa" : l.nombre) || "ingrediente " + (i + 1); }
 
   /* Una línea: nombre, cantidad, unidad, precio y lo que cuesta. La de una base no lleva precio: sale de su cuenta. */
   function filaDe(lista, i, dueno) {
     var l = lista[i], q = nombreLinea(l, i), f = el("li", { "class": "calc-linea" + (l.base ? " de-base" : "") });
     var quitar = el("button", { type: "button", "class": "calc-quitar", "aria-label": "Quitar " + q }, [icono("i-x")]);
     quitar.addEventListener("click", function () {
-      conVuelta("Quitado: " + nombreLinea(l, i) + ".", function () { lista.splice(i, 1); });
+      conVuelta("Quitado: " + nombreLinea(l, i) + ".", function () { lista.splice(i, 1); if (st.ejemplo) st.tocado = true; });
       enfoca(dueno, Math.min(i, lista.length - 1));
     });
     var cant = casilla("calc-cantidad", l.cantidad, "Cantidad de " + q, function (v) { l.cantidad = v; });
@@ -125,9 +125,10 @@
     pintaLineas(ul, b.lineas, b.id);
     t.querySelector("[data-b=mas]").addEventListener("click", function () { otra(b.lineas, b.id); });
     t.querySelector("[data-b=quitar]").addEventListener("click", function () {
-      conVuelta("Quitada: " + (b.nombre || "la base") + ".", function () {
+      conVuelta("Quitado: " + (b.nombre || "el fondo o la salsa") + ".", function () {
         st.bases = st.bases.filter(function (x) { return x !== b; });
         st.lineas = st.lineas.filter(function (l) { return l.base !== b.id; });
+        if (st.ejemplo) st.tocado = true;
       });
       $("[data-a=base]").focus();
     });
@@ -144,10 +145,18 @@
     pintaLineas($("[data-lineas=plato]"), st.lineas, "plato");
     var bs = $("[data-bases]"); bs.textContent = "";
     st.bases.forEach(function (b) { bs.appendChild(tarjetaBase(b)); });
-    $("[data-ejemplo]").hidden = !st.ejemplo;
+    $("[data-ejemplo]").hidden = !st.ejemplo; rotuloEjemplo();
     $("[data-a=nuevo]").hidden = st.ejemplo;
     $("[data-a=ejemplo]").hidden = st.ejemplo;
     resultado();
+  }
+  /* Quien escribe encima del ejemplo ya no tiene «un ejemplo»: tiene su plato con algún precio inventado dentro.
+     El aviso no se quita (movería lo que está tocando): cambia de frase. Y la hoja impresa deja de decir «ejemplo». */
+  function rotuloEjemplo() {
+    var p = $("[data-ejemplo] p");
+    p.textContent = "";
+    p.appendChild(el("b", { texto: st.tocado ? "Has cambiado el ejemplo." : "Plato de ejemplo." }));
+    p.appendChild(document.createTextNode(st.tocado ? " Mira que no quede ningún precio inventado." : " Los precios son inventados."));
   }
   function marca(campo, malo, por) {
     if (!campo) return;
@@ -155,29 +164,37 @@
     else { campo.removeAttribute("aria-invalid"); campo.removeAttribute("title"); }
   }
   function nombres(faltan) {
-    var n = faltan.map(function (x) { return x.nombre || "un ingrediente sin nombre"; });
+    var n = faltan.map(function (x) { return x.nombre || (x.deBase ? "el fondo o la salsa" : "un ingrediente sin nombre"); });
     return n.length > 3 ? n.slice(0, 2).join(", ") + " y " + (n.length - 2) + " más" : n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n[n.length - 1] : n[0];
   }
   function costes(ul, suma) {
     suma.lineas.forEach(function (x, i) {
       var f = ul.children[i];
-      f.querySelector(".calc-coste").textContent = x.coste == null ? "—" : C.euros(x.coste);
+      var txt = x.coste == null ? "—" : C.euros(x.coste), pr = f.querySelector(".calc-precio input");
+      cifra(f.querySelector(".calc-coste"), txt);
+      f.classList.toggle("ancha", txt.length >= 10 || !!(pr && pr.value.trim().length > 6));
       marca(f.querySelector(".calc-cantidad"), x.cantidad === "malo" || x.cantidad === "cero", x.cantidad === "cero" ? "Tiene que ser más de cero" : "");
       marca(f.querySelector(".calc-precio input"), x.precio === "malo");
     });
   }
-  function pon(s, t) { caja.querySelectorAll("[data-r=" + s + "]").forEach(function (e) { e.textContent = t; }); }
+  /* Una cifra de miles no cabe donde cabe «7,20 €»: se marca y la hoja de estilos le hace sitio.
+     «1» desde 1.000,00 €; «2», las que no caben de ninguna manera y se parten. */
+  function cifra(e, t) {
+    e.textContent = t;
+    if (t.length >= 16) e.setAttribute("data-largo", "2"); else if (t.length >= 10) e.setAttribute("data-largo", "1"); else e.removeAttribute("data-largo");
+  }
+  function pon(s, t) { caja.querySelectorAll("[data-r=" + s + "]").forEach(function (e) { cifra(e, t); }); }
   var tDecir = 0;
   function resultado() {
     var r = C.calcular(st), p = r.plato, raya = "—";
     costes($("[data-lineas=plato]"), p);
     st.bases.forEach(function (b) {
-      var s = r.bases[b.id], t = $("#calc-" + b.id), nombre = s.nombre || "Base sin nombre";
+      var s = r.bases[b.id], t = $("#calc-" + b.id), nombre = s.nombre || "Fondo o salsa sin nombre";
       costes(t.querySelector("[data-lineas]"), s);
       marca(t.querySelector("[data-b=salen]"), s.salen === "malo" || s.salen === "cero", "Pon cuánto sale, por ejemplo 3");
       var u = C.UNIDADES[b.unidad].base, cada = u === "kg" ? "el kilo" : u === "l" ? "el litro" : "la unidad";
-      t.querySelector("[data-b=total]").textContent = s.cuentan > s.faltan.length ? C.euros(s.total) : raya;
-      t.querySelector("[data-b=precio]").textContent = s.precio == null ? raya : C.euros(s.precio);
+      cifra(t.querySelector("[data-b=total]"), s.cuentan > s.faltan.length ? C.euros(s.total) : raya);
+      cifra(t.querySelector("[data-b=precio]"), s.precio == null ? raya : C.euros(s.precio));
       t.querySelector("[data-b=cada]").textContent = cada;
       var falta = s.faltan.length ? "Falta la cantidad o el precio de: " + nombres(s.faltan) + "." : s.cuentan && !s.salenV ? "Pon cuánto sale en total." : "";
       var av = t.querySelector("[data-b=aviso]"); av.textContent = falta; av.hidden = !falta;
@@ -201,15 +218,16 @@
 
     var v = r.venta, rec = r.recomendado, pierde = v && v.deja < 0n;
     pon("racion", r.racion == null ? raya : C.euros(r.racion));
-    pon("total", p.cuentan > p.faltan.length ? C.euros(p.total) : raya);
-    pon("entre", r.raciones === "ok" ? "entre " + st.raciones.trim() + (st.raciones.trim() === "1" ? " ración" : " raciones") : "en total");
+    var hay = p.cuentan > p.faltan.length;      /* sin nada que sumar, el renglón pequeño se calla: «— en total» no dice nada */
+    pon("total", hay ? C.euros(p.total) : "");
+    pon("entre", !hay ? "" : r.raciones === "ok" ? "entre " + st.raciones.trim() + (st.raciones.trim() === "1" ? " ración" : " raciones") : "en total");
     pon("sinIva", v ? C.euros(v.sinIva) : raya);
     pon("ivaEuros", v ? C.euros(v.iva) : raya);
     pon("deja", v ? C.euros(pierde ? -v.deja : v.deja) : raya);
     pon("margen", v ? C.tanto(v.margen) : raya);
     pon("dejaRotulo", pierde ? "Pierdes en cada ración" : "Te deja cada ración");
     pon("recomendado", rec ? C.euros(rec.conIva) : raya);
-    pon("recomendadoSin", rec ? "Con IVA. Sin IVA son " + C.euros(rec.sinIva) + "." : "Sale cuando la cuenta está completa.");
+    pon("recomendadoSin", rec ? "Con IVA. Sin IVA son " + C.euros(rec.sinIva) + "." : r.fiable && r.iva === "ok" && r.objetivo !== "ok" ? "Pon el margen que quieres: un número menor que 100." : "Sale cuando la cuenta está completa.");
     caja.classList.toggle("pierde", !!pierde);
     var usar = $("[data-a=usar]"); usar.hidden = !rec || (v && v.conIva === rec.conIva);
     var barra = $("[data-barra]"); barra.hidden = !v || pierde;
@@ -218,14 +236,17 @@
       barra.children[0].style.width = parte(v.iva); barra.children[1].style.width = parte(r.racion);
     }
     var t = { racion: r.racion == null ? raya : C.euros(r.racion), deja: v ? C.euros(pierde ? -v.deja : v.deja) : raya, dejaRotulo: pierde ? "Pierdes" : "Te deja" };
-    tira.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.getAttribute("data-t")]; });
+    tira.querySelectorAll("[data-t]").forEach(function (e) { cifra(e, t[e.getAttribute("data-t")]); });
     clearTimeout(tDecir);
     tDecir = setTimeout(function () {
       $("[data-decir]").textContent = r.racion == null ? "" : "Cada ración te cuesta " + C.euros(r.racion) + (v ? (pierde ? ". Pierdes " : ". Te deja ") + C.euros(pierde ? -v.deja : v.deja) : "") + ".";
     }, 900);
     hoja(r);
   }
-  function cambia() { guardar(); ocultaVuelta(); resultado(); }
+  function cambia() {
+    if (st.ejemplo && !st.tocado) { st.tocado = true; rotuloEjemplo(); }
+    guardar(); ocultaVuelta(); resultado();
+  }
 
   /* ── La hoja que se imprime: una tabla limpia, no las casillas ── */
   function tabla(filas) {
@@ -239,7 +260,7 @@
     lineas.forEach(function (l, i) {
       var x = suma.lineas[i]; if (x.vacia) return;
       var b = l.base && r.bases[l.base], por = " €/" + BASE_CORTA[C.UNIDADES[l.unidad].base];
-      out.push([x.nombre || (b ? "Base sin nombre" : "Sin nombre"), l.cantidad ? l.cantidad + " " + NOMBRE_UNIDAD[l.unidad] : "—",
+      out.push([x.nombre || (b ? "Fondo o salsa sin nombre" : "Sin nombre"), l.cantidad ? l.cantidad + " " + NOMBRE_UNIDAD[l.unidad] : "—",
         b ? (b.precio == null ? "—" : C.numero(b.precio) + por) : l.precio ? l.precio.replace(/[€\s]/g, "") + por : "—", x.coste == null ? "—" : C.euros(x.coste)]);
     });
     return out;
@@ -249,7 +270,7 @@
     h.textContent = "";
     var dato = function (a, b) { dl.push(el("dt", { texto: a }), el("dd", { texto: b })); };
     h.appendChild(el("h2", { texto: "Escandallo: " + (st.nombre.trim() || "plato sin nombre") }));
-    h.appendChild(el("p", { texto: (st.ejemplo ? "Plato de ejemplo, con precios inventados. " : "") + new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) }));
+    h.appendChild(el("p", { texto: (st.ejemplo && !st.tocado ? "Plato de ejemplo, con precios inventados. " : "") + new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) }));
     h.appendChild(tabla(filasHoja(st.lineas, r.plato, r)));
     if (r.plato.faltan.length) h.appendChild(el("p", { texto: "Sin terminar: falta la cantidad o el precio de " + nombres(r.plato.faltan) + "." }));
     dato("Coste de todo", C.euros(r.plato.total));
@@ -265,7 +286,7 @@
     h.appendChild(el("dl", {}, dl));
     st.bases.forEach(function (b) {
       var s = r.bases[b.id]; if (!s.cuentan) return;
-      h.appendChild(el("h3", { texto: s.nombre || "Base sin nombre" }));
+      h.appendChild(el("h3", { texto: s.nombre || "Fondo o salsa sin nombre" }));
       h.appendChild(tabla(filasHoja(b.lineas, s, r)));
       h.appendChild(el("p", { texto: "Cuesta " + C.euros(s.total) + (b.salen ? ". Salen " + b.salen + " " + NOMBRE_UNIDAD[b.unidad] : "") + (s.precio == null ? "." : ": " + C.euros(s.precio) + " por " + { kg: "kilo", l: "litro", ud: "unidad" }[C.UNIDADES[b.unidad].base] + ".") }));
     });
@@ -307,7 +328,7 @@
     mas: function () { otra(st.lineas, "plato"); },
     base: nuevaBase,
     empezar: function () { conVuelta("Todo en blanco.", function () { enBlanco(false); }); $("[data-c=nombre]").focus(); },
-    nuevo: function () { conVuelta(st.bases.length ? "Plato en blanco. Tus bases siguen aquí." : "Plato en blanco.", function () { enBlanco(true); }); $("[data-c=nombre]").focus(); },
+    nuevo: function () { conVuelta(st.bases.length ? "Plato en blanco. Tus fondos y salsas siguen aquí." : "Plato en blanco.", function () { enBlanco(true); }); $("[data-c=nombre]").focus(); },
     ejemplo: function () { conVuelta("Este es el ejemplo.", function () { st = C.ejemplo(); }); $("[data-c=nombre]").focus(); },
     deshacer: function () { if (!deshacer) return; st = JSON.parse(deshacer); pinta(); guardar(); ocultaVuelta(); $("[data-c=nombre]").focus({ preventScroll: true }); },
     imprimir: function () { window.print(); },
