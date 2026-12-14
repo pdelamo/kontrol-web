@@ -1,6 +1,6 @@
 /* GENERADO por seo/construir.py a partir de la <style> de index.html + lo propio de las páginas de contenido.
    No se edita a mano: se vuelve a ejecutar el script. */
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:optional;font-weight:200 800;src:url(/fuentes/bricolage-grotesque.woff2) format('woff2');}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;src:url(/fuentes/bricolage-grotesque.woff2) format('woff2');}
 /* ── KONTROL · WEB · BASE COMÚN ───────────────────────────────────────────────────────────────
    La lámina «Pino claro» TAL CUAL (sus 8 colores, con su nombre) y lo derivado para llegar a AA,
    copiado de la app (src/styles.css): nunca un hex suelto fuera de estos dos bloques.

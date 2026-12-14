@@ -177,6 +177,9 @@ def sacar_de_portada():
     p["sprite"] = pieza(idx, '<svg xmlns="http://www.w3.org/2000/svg" style="display:none"', "</svg>\n")
     css = pieza(idx, "<style>", "</style>", incluir_ini=False)
     css = css.replace("url(fuentes/", "url(/fuentes/")
+    # La portada lleva font-display:optional para que no dé el salto al cargar en el móvil (CLS 0,256 → 0,001). Estas páginas
+    # no saltan (CLS 0, medido el 14-dic-2026), así que aquí se queda swap: la letra de la marca sale siempre.
+    css = css.replace("font-display:optional", "font-display:swap")
     p["css"] = css
     cab = pieza(idx, '<header class="cabecera">', "</header>\n<div class=\"menu-velo\" hidden></div>")
     cab = cab.replace('<a class="marca" href="#inicio"', '<a class="marca" href="/"')
