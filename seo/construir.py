@@ -551,7 +551,7 @@ def construir_calculadora(piezas):
         else:
             entradilla = d
     (titulo_pasos, pasos), (_, faq) = secciones
-    assert len(meta["title"]) <= 60 and len(meta["description"]) <= 160 and len(pasos) == 4 and len(faq) == 3
+    assert len(meta["title"]) <= 60 and len(meta["description"]) <= 160 and len(pasos) == 4 and len(faq) in (3, 4)
     migas = ('<nav class="migas" aria-label="Migas de pan"><ol><li><a href="/">Kontrol</a></li>'
              '<li><span aria-current="page">%s</span></li></ol></nav>' % esc(nombre))
     cabecera = ('<header class="pagina-cab sin-figura" id="inicio"><div class="pagina-cab-texto"><p class="antetitulo">%s</p>'

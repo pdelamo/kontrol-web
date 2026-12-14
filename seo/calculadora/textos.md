@@ -28,11 +28,14 @@ En la carta vale 11,00 €. Sin el 10 % de IVA son 10,00 €. Quita los 3,00 €
 
 ## Preguntas frecuentes
 
+### ¿Qué es un escandallo?
+La cuenta de lo que cuesta una ración, ingrediente a ingrediente.
+
 ### ¿Cómo cuento lo que se tira al limpiar, la merma?
 Pon lo que compras, no lo que queda limpio. Si de un kilo de pulpo te quedan 600 gramos, pon un kilo: es lo que has pagado.
 
-### ¿Qué margen tiene que dejar un plato?
-No hay una cifra que valga para todos. Esta cuenta solo lleva los ingredientes: de lo que te deja tienen que salir los sueldos, el alquiler y la luz.
+### ¿Qué margen o qué food cost es bueno?
+El food cost es la parte del precio, sin IVA, que se va en ingredientes: con un margen del 70 %, es del 30 %. No hay una cifra que valga para todos. Esta cuenta solo lleva los ingredientes: de lo que te deja tienen que salir los sueldos, el alquiler y la luz.
 
 ### ¿Dónde se guarda lo que escribo?
 Solo en este navegador. No nos llega nada. Si cambias de móvil o borras los datos del navegador, se pierde: imprímelo si lo quieres guardar.
