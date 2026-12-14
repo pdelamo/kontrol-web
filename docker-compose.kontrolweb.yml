@@ -17,7 +17,7 @@
 # servidor de estáticos, se encontraría un HTML y nada más: ni base de datos, ni claves, ni sesiones.
 services:
   kontrol-web:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     container_name: kontrol-web
     restart: unless-stopped
     volumes:
@@ -29,9 +29,15 @@ services:
       resources:
         limits:
           memory: 48M
-    networks: [n8n_default]
+    # Mínimo privilegio: sin poder ganar permisos y solo con los cuatro que nginx usa.
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, NET_BIND_SERVICE]
+    # Red solo de webs quietas (14-dic-2026): Traefik llega, pero desde aquí no se ven ni la base, ni n8n, ni las apps.
+    networks: [webs]
     labels:
       - traefik.enable=true
+      - traefik.docker.network=webs
       - traefik.http.routers.kweb-http.rule=Host(`kontrolapp.es`) || Host(`www.kontrolapp.es`)
       - traefik.http.routers.kweb-http.entrypoints=web
       - traefik.http.routers.kweb-http.middlewares=kweb-https
@@ -83,6 +89,6 @@ services:
       - traefik.http.routers.kviejo.tls.certresolver=mytlschallenge
 
 networks:
-  # La red donde vive Traefik en este VPS (se llama así por herencia de n8n).
-  n8n_default:
+  # La red de las webs quietas. La crea el montaje de Traefik, en /docker/n8n/docker-compose.yml.
+  webs:
     external: true
