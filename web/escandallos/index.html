@@ -52,10 +52,18 @@
         },
         {
           "@type": "Question",
-          "name": "¿Tengo que meter los precios de los ingredientes a mano?",
+          "name": "Ya lo llevo en Excel, ¿qué gano?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No: salen de tus albaranes. Tú escribes la receta. Solo en lo que se compra junto, como una bandeja de huevos, te pedimos lo que vale uno."
+            "text": "Que los precios no los tecleas tú: salen de tus albaranes. Escribes la receta una vez y, si sube un ingrediente, cambia el coste de todos los platos que lo llevan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuenta la merma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apuntas lo que compras, no lo que queda limpio. Así, lo que se tira al limpiar ya va en el coste."
           }
         },
         {
@@ -143,7 +151,7 @@ try {
 <main id="principal">
   <div class="envoltura">
   <nav class="migas" aria-label="Migas de pan"><ol><li><a href="/">Kontrol</a></li><li><span aria-current="page">Escandallos</span></li></ol></nav>
-  <header class="pagina-cab" id="inicio"><div class="pagina-cab-texto"><p class="antetitulo">Para negocios con cocina</p><h1>Escandallos: lo que te cuesta cada plato y lo que te deja</h1><p class="entradilla">Kontrol es un programa de escandallos que calcula lo que cuesta cada plato de tu carta con el precio de tu último albarán. Si un proveedor cambia un precio, el coste del plato se pone al día solo.</p><div class="acciones">
+  <header class="pagina-cab" id="inicio"><div class="pagina-cab-texto"><p class="antetitulo">Para negocios con cocina</p><h1>Programa de escandallos: lo que te cuesta cada plato y lo que te deja</h1><p class="entradilla">Kontrol es un programa de escandallos que calcula lo que cuesta cada plato de tu carta con el precio de tu último albarán. Si un proveedor cambia un precio, el coste del plato se pone al día solo.</p><div class="acciones">
         <a class="boton" data-wa href="https://wa.me/34686679713" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-message-circle"/></svg>Pide tu demo gratis</a>
         <a class="boton boton-borde" data-mail-demo href="mailto:ventas@kontrolapp.es"><svg class="icono" aria-hidden="true"><use href="#i-mail"/></svg>Por correo</a>
       </div><p class="como-demo">Mándanos 3 o 4 facturas y te enseñamos cómo queda <span data-marca="producto">Kontrol</span> con tus datos. <span class="tel-linea">O llámanos al <a data-tel href="tel:+34686679713"><span data-telefono>686 679 713</span></a>.</span></p><ul class="confianza">
@@ -153,8 +161,8 @@ try {
       </ul></div><figure class="pagina-figura figura-app"><img src="/img/tarjeta-platos.webp" alt="En la app, el escandallo: 42 platos, cada uno con lo que cuesta, a cuánto se vende y el porcentaje que deja" width="858" height="837" decoding="async" fetchpriority="high"><figcaption>Pantalla real de la app, con un restaurante de ejemplo.</figcaption></figure></header>
   </div>
 
-  <section class="bloque puntos-bloque" aria-labelledby="t-puntos"><div class="envoltura"><h2 id="t-puntos" class="titular">Tu carta, con los costes de esta semana.</h2><div class="puntos puntos-3"><article class="punto"><h3>Los precios salen de tus albaranes</h3><p>Haces la foto, y Teresa, la administrativa de Kontrol, guarda el último precio de cada producto.</p></article><article class="punto"><h3>Cada plato, con lo que deja</h3><p>Ves lo que te cuesta la ración, a cuánto la vendes, lo que te deja y su margen.</p></article><article class="punto"><h3>El fondo y el sofrito también cuentan</h3><p>Si sube el pescado, sube el fondo y suben solos todos los platos que lo llevan.</p></article></div></div></section>
-  <section class="bloque preguntas-bloque" aria-labelledby="t-preguntas"><div class="envoltura"><h2 id="t-preguntas" class="titular">Lo que nos suelen preguntar.</h2><div class="faq"><details><summary>¿Qué es un escandallo y para qué sirve?<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Es la receta de un plato con el precio real de cada ingrediente. Te dice lo que cuesta una ración y lo que te deja al venderla.</p></details><details><summary>¿Tengo que meter los precios de los ingredientes a mano?<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>No: salen de tus albaranes. Tú escribes la receta. Solo en lo que se compra junto, como una bandeja de huevos, te pedimos lo que vale uno.</p></details><details><summary>¿El coste del plato va con IVA o sin IVA?<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Sin IVA, igual que lo que te deja. El precio de la carta se enseña con IVA, como lo ve tu cliente.</p></details></div></div></section>
+  <section class="bloque puntos-bloque" aria-labelledby="t-puntos"><div class="envoltura"><h2 id="t-puntos" class="titular">Tu carta, con los costes de esta semana.</h2><div class="puntos puntos-3"><article class="punto"><h3>Los precios salen de tus albaranes</h3><p>Haces la foto, y Teresa, la administrativa de Kontrol, guarda el último precio de cada producto.</p></article><article class="punto"><h3>Cada plato, con lo que deja</h3><p>Ves lo que te cuesta la ración (el food cost), a cuánto la vendes, lo que te deja y su margen. También en las bebidas.</p></article><article class="punto"><h3>El fondo y el sofrito también cuentan</h3><p>Si sube el pescado, sube el fondo y suben solos todos los platos que lo llevan.</p></article></div></div></section>
+  <section class="bloque preguntas-bloque" aria-labelledby="t-preguntas"><div class="envoltura"><h2 id="t-preguntas" class="titular">Lo que nos suelen preguntar.</h2><div class="faq"><details><summary>¿Qué es un escandallo y para qué sirve?<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Es la receta de un plato con el precio real de cada ingrediente. Te dice lo que cuesta una ración y lo que te deja al venderla.</p></details><details><summary>Ya lo llevo en Excel, ¿qué gano?<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Que los precios no los tecleas tú: salen de tus albaranes. Escribes la receta una vez y, si sube un ingrediente, cambia el coste de todos los platos que lo llevan.</p></details><details><summary>¿Cuenta la merma?<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Apuntas lo que compras, no lo que queda limpio. Así, lo que se tira al limpiar ya va en el coste.</p></details><details><summary>¿El coste del plato va con IVA o sin IVA?<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Sin IVA, igual que lo que te deja. El precio de la carta se enseña con IVA, como lo ve tu cliente.</p></details></div></div></section>
   <section class="contacto bloque" id="contacto" aria-labelledby="t-contacto">
     <div class="envoltura">
       <h2 id="t-contacto" class="titular aparece">Pide tu demo con tus propias facturas.</h2>

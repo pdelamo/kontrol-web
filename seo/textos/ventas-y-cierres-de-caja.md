@@ -32,8 +32,11 @@ Arrastras el Excel que exporta tu TPV o, si no tienes TPV, apuntas lo vendido ca
 ### ¿Qué es un cierre de caja o ticket Z?
 Es el ticket que saca tu caja al cerrar el turno: el total vendido, lo cobrado por cada forma de pago y el desglose del IVA. Kontrol lo lee con una foto.
 
+### ¿Y si el cierre no cuadra?
+Si lo cobrado en efectivo y con tarjeta no suma el total, Kontrol te enseña la diferencia y no lo cuenta en tus ventas hasta que lo mires. El dinero del cajón lo cuentas tú.
+
 ### ¿Con qué TPV funciona Kontrol?
 Con cualquiera que exporte un Excel o un CSV de ventas, o que imprima un cierre de caja.
 
 ### ¿Kontrol es un TPV?
-No. Kontrol no cobra ni hace tickets: lee las ventas de tu caja. Tu TPV sigue siendo el tuyo.
+No. Lee las ventas de tu caja, y tu TPV sigue siendo el tuyo.
