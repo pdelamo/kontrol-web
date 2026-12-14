@@ -1,9 +1,9 @@
 ---
 slug: ventas-y-cierres-de-caja
-title: Ventas y cierre de caja de tu negocio | Kontrol
+title: Cierre de caja con una foto: tus ventas al día | Kontrol
 description: Tus ventas entran solas en Kontrol: con la caja conectada, con el informe del TPV por correo o con una foto del cierre de caja. Y sale tu margen.
 etiqueta: Para tu negocio
-h1: Ventas y cierres de caja: lo que vendes, sin teclearlo
+h1: Cierre de caja y ventas: lo que vendes, sin teclearlo
 imagen: tarjeta-margen
 enlaces:
   - /escandallos

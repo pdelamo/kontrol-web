@@ -1,6 +1,6 @@
 ---
 slug: escandallos
-title: Escandallo: lo que te cuesta cada plato | Kontrol
+title: Programa de escandallos: el coste de cada plato | Kontrol
 description: Kontrol calcula el escandallo de cada plato con el precio de tu último albarán y te dice lo que cuesta, lo que te deja y su margen, sin IVA.
 etiqueta: Para negocios con cocina
 h1: Escandallos: lo que te cuesta cada plato y lo que te deja
@@ -11,7 +11,7 @@ enlaces:
   - /ventas-y-cierres-de-caja
 ---
 
-Kontrol calcula el escandallo de cada plato de tu carta con el precio de tu último albarán. Si un proveedor cambia un precio, el coste del plato se pone al día solo.
+Kontrol es un programa de escandallos que calcula lo que cuesta cada plato de tu carta con el precio de tu último albarán. Si un proveedor cambia un precio, el coste del plato se pone al día solo.
 
 ## Tu carta, con los costes de esta semana.
 

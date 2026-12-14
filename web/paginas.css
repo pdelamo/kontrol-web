@@ -1,6 +1,6 @@
 /* GENERADO por seo/construir.py a partir de la <style> de index.html + lo propio de las páginas de contenido.
    No se edita a mano: se vuelve a ejecutar el script. */
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;src:url(/fuentes/bricolage-grotesque.woff2) format('woff2');}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:optional;font-weight:200 800;src:url(/fuentes/bricolage-grotesque.woff2) format('woff2');}
 /* ── KONTROL · WEB · BASE COMÚN ───────────────────────────────────────────────────────────────
    La lámina «Pino claro» TAL CUAL (sus 8 colores, con su nombre) y lo derivado para llegar a AA,
    copiado de la app (src/styles.css): nunca un hex suelto fuera de estos dos bloques.
@@ -841,6 +841,9 @@ button.dia.lleno::after{display:none}
 :root[data-tema="oscuro"] .caja{background:var(--superficie)}
 .caja h3{font-size:clamp(23px,5.6vw,30px);line-height:1.08;letter-spacing:-.025em;max-width:16ch}
 .caja > p{margin-top:10px;color:var(--texto-2);font-size:16px;max-width:38ch}
+/* El enlace discreto de cada tarjeta a su página */
+.caja-enlace{align-self:flex-start;margin-top:4px;font-size:15px}
+.caja-enlace .icono{width:17px;height:17px}
 .caja-dibujo{position:relative;margin-top:auto;padding-top:24px;display:flex;justify-content:center;align-items:flex-end;min-height:190px}
 .recorte-app{margin:0 -4px 0;width:min(100%,460px);border-radius:16px 16px 0 0;overflow:hidden;background:var(--crudo);box-shadow:0 0 0 1px var(--borde),0 24px 40px -22px color-mix(in srgb,var(--pino-claro) 45%,transparent);transform:translateY(2px)}
 .recorte-app img{width:100%;height:auto;max-height:250px;object-fit:cover;object-position:top left}

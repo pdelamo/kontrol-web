@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontrol · Facturas, albaranes y costes de tu negocio, sin papeleo</title>
-<meta name="description" content="Kontrol lleva los papeles de tu negocio: haz una foto al albarán y Teresa lo lee, detecta errores en los precios, calcula tus escandallos y te dice cuánto te queda a fin de mes. Pide una demo gratis.">
+<meta name="description" content="Haz una foto a tus facturas y albaranes: Kontrol los lee, avisa de los errores en el precio y te dice lo que te queda cada mes. Pide tu demo.">
 <link rel="canonical" href="https://kontrolapp.es/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://kontrolapp.es/">
 <meta property="og:title" content="Kontrol · Tú, a tus clientes. Kontrol, a tus papeles.">
-<meta property="og:description" content="Haz una foto al albarán y Kontrol hace el resto: facturas, precios, escandallos, margen y lo del gestor. Pide una demo gratis.">
+<meta property="og:description" content="Haz una foto a tus facturas y albaranes: Kontrol los lee, avisa de los errores en el precio y te dice lo que te queda cada mes. Pide tu demo.">
 <meta property="og:image" content="https://kontrolapp.es/img/foto-albaran-1100.webp">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="Haz una foto a tus facturas y albaranes: Kontrol los lee, avisa de los errores en el precio y te dice lo que te queda cada mes. Pide tu demo.">
 <meta name="theme-color" content="#F5F1EA">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -89,7 +90,7 @@ try {
 } catch (e) {}
 </script>
 <style>
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;src:url(fuentes/bricolage-grotesque.woff2) format('woff2');}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:optional;font-weight:200 800;src:url(fuentes/bricolage-grotesque.woff2) format('woff2');}
 /* ── KONTROL · WEB · BASE COMÚN ───────────────────────────────────────────────────────────────
    La lámina «Pino claro» TAL CUAL (sus 8 colores, con su nombre) y lo derivado para llegar a AA,
    copiado de la app (src/styles.css): nunca un hex suelto fuera de estos dos bloques.
@@ -930,6 +931,9 @@ button.dia.lleno::after{display:none}
 :root[data-tema="oscuro"] .caja{background:var(--superficie)}
 .caja h3{font-size:clamp(23px,5.6vw,30px);line-height:1.08;letter-spacing:-.025em;max-width:16ch}
 .caja > p{margin-top:10px;color:var(--texto-2);font-size:16px;max-width:38ch}
+/* El enlace discreto de cada tarjeta a su página */
+.caja-enlace{align-self:flex-start;margin-top:4px;font-size:15px}
+.caja-enlace .icono{width:17px;height:17px}
 .caja-dibujo{position:relative;margin-top:auto;padding-top:24px;display:flex;justify-content:center;align-items:flex-end;min-height:190px}
 .recorte-app{margin:0 -4px 0;width:min(100%,460px);border-radius:16px 16px 0 0;overflow:hidden;background:var(--crudo);box-shadow:0 0 0 1px var(--borde),0 24px 40px -22px color-mix(in srgb,var(--pino-claro) 45%,transparent);transform:translateY(2px)}
 .recorte-app img{width:100%;height:auto;max-height:250px;object-fit:cover;object-position:top left}
@@ -1155,6 +1159,7 @@ body{padding-bottom:0}
         <article class="caja aparece" id="papeles">
           <h3>Tus facturas y albaranes, con una foto</h3>
           <p>Foto, PDF o el correo del proveedor reenviado. <span data-marca="ayudante">Teresa</span> lee cada línea y lo guarda en su mes.</p>
+          <a class="enlace caja-enlace" href="/facturas-y-albaranes/">Más sobre facturas y albaranes<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <div class="caja-dibujo papeles-dibujo" aria-hidden="true">
             <span class="hoja"><i class="sello-hoja"><svg class="icono"><use href="#i-camera"/></svg></i></span>
             <span class="hoja"><i class="sello-hoja sello-pdf">PDF</i></span>
@@ -1164,16 +1169,19 @@ body{padding-bottom:0}
         <article class="caja aparece" id="avisos">
           <h3>Si cambia un precio, te lo decimos</h3>
           <p>Cada línea se compara con lo que pagabas antes, con el mensaje para el proveedor ya escrito.</p>
+          <a class="enlace caja-enlace" href="/facturas-y-albaranes/">Más sobre los errores en el precio<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <div class="caja-dibujo"><figure class="recorte-app"><img src="img/tarjeta-avisos.webp" alt="En la app, los avisos: la langosta te la han subido de 53,45 a 54,65 euros el kilo, con los botones Escribirle y Teresa, explícamelo" width="806" height="657" loading="lazy" decoding="async"></figure></div>
         </article>
         <article class="caja aparece" id="escandallo">
           <h3>Lo que te deja cada plato</h3>
           <p>El escandallo, siempre con el precio del último albarán: el menú del día, la tapa o la caña.</p>
+          <a class="enlace caja-enlace" href="/escandallos/">Más sobre escandallos<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <div class="caja-dibujo"><figure class="recorte-app"><img src="img/tarjeta-platos.webp" alt="En la app, el escandallo: 42 platos, cada uno con lo que cuesta, a cuánto se vende y el porcentaje que deja" width="858" height="837" loading="lazy" decoding="async"></figure></div>
         </article>
         <article class="caja aparece" id="margen">
           <h3>Tu margen, sin esperar al gestor</h3>
           <p>Ventas menos compras, personal y gastos fijos, sin IVA. Y lo de tu gestoría, listo en un clic.</p>
+          <a class="enlace caja-enlace" href="/ventas-y-cierres-de-caja/">Más sobre ventas y cierre de caja<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <div class="caja-dibujo"><figure class="recorte-app"><img src="img/tarjeta-margen.webp" alt="En la app, el margen del mes: te quedan 6.216 euros en septiembre, 20,05 de cada 100 que entran" width="1066" height="630" loading="lazy" decoding="async"></figure></div>
         </article>
       </div>
