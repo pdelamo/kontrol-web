@@ -1,0 +1,168 @@
+/* LA CALCULADORA DE ESCANDALLO: lo único propio de esta página. Colores, sombras, botones y letra salen de
+   paginas.css (los de la portada), así que el claro y el oscuro van solos. Primero el móvil. */
+.pagina-calc .pagina-cab{padding-block:12px 28px}
+.pagina-calc .pagina-cab h1{font-size:clamp(31px,7.6vw,52px);max-width:22ch}
+.calc{padding-bottom:40px}
+.calc-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.calc input,.calc select{font:inherit;font-size:17px;color:var(--texto);background:var(--superficie-alt);border:0;border-radius:12px;min-width:0;width:100%;height:48px;padding:0 12px;box-shadow:var(--hundido);transition:box-shadow .2s ease,background-color .2s ease}
+.calc input::placeholder{color:var(--texto-2);opacity:1;font-weight:400}
+.calc input:focus,.calc select:focus{outline:none;background:var(--superficie);box-shadow:inset 0 0 0 1.5px var(--acento),0 0 0 4px var(--acento-suave)}
+.calc input[aria-invalid]{box-shadow:inset 0 0 0 1.5px var(--negativo),0 0 0 4px var(--negativo-fondo)}
+.calc b,.calc output,.calc dd,.calc input[inputmode=decimal]{font-variant-numeric:tabular-nums}
+
+.calc-ejemplo,.calc-vuelta{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px;padding:12px 12px 12px 20px;border-radius:20px;background:var(--acento-suave)}
+.calc-vuelta{padding-block:4px;background:var(--superficie);box-shadow:0 0 0 1px var(--borde)}
+.calc-vuelta button{border:0;background:none;font:inherit;font-weight:700;color:var(--acento-texto);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 8px;cursor:pointer}
+
+.calc-rejilla,.calc-izquierda,.calc-bases{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.calc-bases:empty{display:none}
+.calc-tarjeta{min-width:0;padding:20px 16px;border-radius:24px;background:var(--superficie);box-shadow:var(--filo),0 0 0 1px var(--borde),var(--sombra-1)}
+.calc-rotulo{display:flex;align-items:center;gap:9px;font-size:22px;line-height:1.15}
+.calc-rotulo .icono{color:var(--acento)}
+.calc-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:14px 12px;margin-top:16px}
+.calc-campo{display:grid;gap:6px;align-content:start;min-width:0}
+.calc-campo>span:first-child,.calc-campo>label{font-size:15px;font-weight:700;line-height:1.3}
+.calc-paso{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
+.calc-paso button{height:48px;border:0;border-radius:12px;font:inherit;font-size:24px;line-height:1;cursor:pointer;color:var(--texto);background:var(--acento-suave);touch-action:manipulation;transition:background-color .2s ease}
+.calc-paso button:hover{background:color-mix(in srgb,var(--acento) 30%,var(--acento-suave))}
+.calc-paso input{text-align:center}
+.calc-con{position:relative;display:block}
+.calc-con input{padding-right:30px}
+.calc-con small{position:absolute;right:12px;top:0;line-height:48px;font-size:16px;color:var(--texto-2);pointer-events:none}
+.calc-paso .calc-con input{padding-left:30px}
+.calc-pista{margin-top:16px;font-size:15.5px;line-height:1.45;color:var(--texto-2);max-width:62ch}
+.calc-aviso{margin-top:14px;padding:11px 14px;border-radius:14px;font-size:15.5px;line-height:1.4;background:var(--aviso-fondo);color:var(--texto)}
+
+/* Las líneas. En el móvil, el nombre arriba y los números debajo; en el ordenador, una sola fila */
+.calc-cabeza,.calc-linea{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.12fr) minmax(62px,.72fr);gap:6px 8px;align-items:center}
+.calc-cabeza{margin-top:16px;font-size:13.5px;color:var(--texto-2)}
+.calc-cabeza span:first-child{display:none}
+.calc-cabeza span:last-child{text-align:right}
+.calc-lineas{list-style:none;margin:4px 0 0;padding:0}
+.calc-linea{padding-block:12px;border-top:1px solid var(--borde);grid-template-areas:"nombre nombre quitar" "cuanto precio coste"}
+.calc .calc-nombre{grid-area:nombre;font-weight:700}
+.calc-nombre-base{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:var(--texto);text-underline-offset:4px;text-decoration-color:var(--borde-fuerte);overflow-wrap:anywhere;line-height:1.25}
+.calc-nombre-base .icono{color:var(--acento)}
+.calc-cuanto{grid-area:cuanto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+.calc .calc-cuanto input{border-radius:12px 0 0 12px;padding-right:4px}
+.calc .calc-unidad{border-radius:0 12px 12px 0;width:60px;max-width:92px;padding:0 4px 0 8px;font-size:16px;margin-left:-1px;background:var(--superficie);cursor:pointer}
+.calc-cuanto input:focus,.calc-cuanto select:focus{position:relative;z-index:1}
+.calc-precio{grid-area:precio;position:relative;display:block}
+.calc .calc-precio input{padding-right:44px}
+.calc-precio small{position:absolute;right:9px;top:0;line-height:48px;font-size:14px;color:var(--texto-2);pointer-events:none}
+.calc-precio-base{line-height:48px;padding-left:12px}
+.calc-precio-base b{font-weight:400}
+.calc-coste{grid-area:coste;text-align:right;font-weight:700;white-space:nowrap;font-size:16.5px}
+.calc-quitar{grid-area:quitar;justify-self:end;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none;color:var(--texto-2);cursor:pointer}
+.calc-quitar:hover{background:var(--acento-sutil);color:var(--texto)}
+.calc-quitar .icono{width:19px;height:19px}
+.calc-mas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:14px;border-top:1px solid var(--borde)}
+.calc .boton-borde{min-height:48px;font-size:16px;padding:0 18px}
+.calc-base-alto{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block:-8px}
+.calc .calc-campo .calc-cuanto .calc-unidad{width:calc(100% + 1px)}
+.calc-campo .calc-cuanto{grid-area:auto;grid-template-columns:minmax(0,1fr) 66px;width:150px}
+.calc-base{scroll-margin-top:90px}
+.calc-base>.boton{margin-top:14px}
+.calc-base-suma{font-size:17px}
+
+/* La cuenta */
+.calc-resultado{scroll-margin-top:76px}
+.calc-grande{display:grid;margin-top:14px}
+.calc-grande b{font-size:46px;line-height:1.08;letter-spacing:-.03em}
+.calc-grande small{font-size:15px;color:var(--texto-2)}
+.calc-venta{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.calc-barra{display:flex;gap:2px;height:14px;margin-top:18px;border-radius:7px;overflow:hidden}
+.calc-barra i{display:block;height:100%;min-width:3px;transition:width .35s var(--curva)}
+.calc-barra .b-deja{flex:1}
+.b-coste{background:var(--aviso)}.b-deja{background:var(--acento)}.b-iva{background:var(--borde-fuerte)}
+.calc-datos{margin:10px 0 0}
+.calc-datos>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:8px;border-bottom:1px solid var(--borde)}
+.calc-datos>div:last-child{border-bottom:0}
+.calc-datos dt i{display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:3px}
+.calc-datos dd{margin:0;white-space:nowrap}
+.calc-deja{font-weight:700;font-size:20px}
+.calc-deja dd{color:var(--positivo-tinta)}
+.pierde .calc-deja{color:var(--negativo-tinta)}
+.pierde .calc-deja dd{color:inherit}
+.pierde .calc-deja .b-deja{background:var(--negativo)}
+.calc-recomendado{margin-top:8px;padding:16px;border-radius:18px;background:var(--acento-sutil)}
+.calc-recomendado .calc-grande b{font-size:38px;color:var(--acento-texto)}
+.calc-recomendado .boton{width:100%;margin-top:12px}
+.calc-nota{margin-top:14px;font-size:14.5px;line-height:1.45;color:var(--texto-2)}
+
+.calc-pie{display:grid;gap:14px;margin-top:20px;font-size:15.5px;color:var(--texto-2)}
+.calc-pie>div{display:flex;flex-wrap:wrap;gap:10px}
+.calc-cierre{margin-top:44px;font-size:clamp(23px,5.6vw,32px);font-weight:700;line-height:1.2;letter-spacing:-.02em;max-width:26ch;text-wrap:balance}
+.calc-cierre a{color:var(--acento-texto);text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* Los 4 pasos, numerados como los de «Pide tu demo» */
+.calc-pasos{padding-block:56px 72px}
+.calc-pasos ol{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px}
+.calc-pasos .punto h3{max-width:none}
+.calc-pasos .punto p{color:var(--texto)}
+.calc-pasos .n{display:grid;place-items:center;width:38px;height:38px;margin-bottom:14px;border-radius:50%;background:var(--acento-suave);color:var(--texto);font-weight:700}
+
+/* Móvil: la cuenta, siempre a la vista; mientras, «Pide tu demo» sigue arriba, en la cabecera */
+.calc-tira{position:fixed;left:0;right:0;bottom:0;z-index:41;display:flex;align-items:center;gap:8px 18px;min-height:64px;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 10px);border:0;border-top:1px solid var(--borde);background:var(--superficie);color:var(--texto);font:inherit;font-size:16px;text-align:left;cursor:pointer;box-shadow:0 -10px 24px -20px color-mix(in srgb,var(--pino-claro) 45%,transparent);transform:translateY(110%);visibility:hidden;transition:transform .35s var(--curva),visibility 0s .35s}
+.calc-tira.visible{transform:none;visibility:visible;transition:transform .35s var(--curva),visibility 0s}
+.calc-tira b{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-tira .icono{margin-left:auto;color:var(--acento);transform:rotate(90deg)}
+.calculando .barra-movil.visible{transform:translateY(110%)}
+#hoja-escandallo{display:none}
+
+/* Móviles estrechos: lo que cuesta sube al lado del nombre, y la cantidad y el precio se reparten el ancho */
+@media (max-width:379px){
+  .calc-tarjeta{padding-inline:12px}
+  .calc-cabeza,.calc-linea{grid-template-columns:calc(50% - 4px) minmax(0,1fr) auto 36px}
+  .calc-linea{grid-template-areas:"nombre nombre coste quitar" "cuanto precio precio precio"}
+  .calc-cabeza span:nth-child(3){grid-column:2 / -1}
+  .calc-cabeza span:last-child{display:none}
+  .calc .calc-cuanto input{padding-left:9px}
+  .calc .calc-linea .calc-unidad{width:54px;padding-left:5px}
+}
+@media (max-width:739px){
+  .calc-mas .boton{flex:1 1 100%}
+  .calc-mas .boton,.calc-pie .boton{white-space:normal;line-height:1.2}
+  .calc-pie .boton{flex:1 1 40%}
+  .calc-ejemplo .boton{width:100%}
+  .calc-ejemplo{padding:14px 16px}
+  /* El nombre, a todo el ancho; lo que sale, en su fila con el rótulo al lado */
+  .calc-dos:not(.calc-venta){grid-template-columns:minmax(0,1fr)}
+  .calc-dos:not(.calc-venta)>.calc-campo+.calc-campo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .calc-dos .calc-paso{grid-template-columns:48px 60px 48px}
+}
+@media (min-width:740px){
+  .calc-tarjeta{padding:28px 26px}
+  .calc-cabeza,.calc-linea{grid-template-columns:minmax(0,1fr) 148px 124px 82px 34px;gap:8px 10px}
+  .calc-cabeza span:first-child{display:block}
+  .calc-linea{grid-template-areas:"nombre cuanto precio coste quitar";padding-block:8px}
+  .calc .calc-linea .calc-nombre{font-weight:400}
+  .calc .calc-linea.de-base .calc-nombre{font-weight:700}
+  .calc .calc-cuanto .calc-unidad{width:66px}
+  .calc-dos .calc-paso{width:190px}
+  .calc-pie{grid-template-columns:1fr auto;align-items:center}
+  .calc-pasos ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media (min-width:1120px){
+  .calc-rejilla{grid-template-columns:minmax(0,1fr) 372px;gap:20px}
+  .calc-resultado{position:sticky;top:80px;padding-block:24px}
+  .calc-tira{display:none}
+}
+@media (prefers-reduced-motion:reduce){.calc-tira,.calc-tira.visible,.calc-barra i{transition:none}}
+
+/* Al imprimir sale solo la hoja, en blanco y negro */
+@media print{
+  @page{margin:18mm}
+  body{background:#fff!important;padding:0!important}
+  body>*:not(main),main>*:not(#hoja-escandallo){display:none!important}
+  #hoja-escandallo{display:block;color:#000;font-size:11pt;line-height:1.4}
+  #hoja-escandallo h2{font-size:20pt}
+  #hoja-escandallo h3{font-size:13pt;margin-top:20pt;break-after:avoid}
+  #hoja-escandallo table{width:100%;border-collapse:collapse;margin-top:10pt}
+  #hoja-escandallo th,#hoja-escandallo td{padding:4pt 6pt 4pt 0;border-bottom:.5pt solid #999;text-align:left}
+  #hoja-escandallo th:nth-child(n+2),#hoja-escandallo td:nth-child(n+2){text-align:right}
+  #hoja-escandallo tr{break-inside:avoid}
+  #hoja-escandallo dl{display:grid;grid-template-columns:auto auto;justify-content:end;gap:3pt 18pt;margin:14pt 0 0}
+  #hoja-escandallo dd{margin:0;text-align:right;font-weight:700}
+  #hoja-escandallo .hoja-pie{margin-top:22pt;font-size:9pt;color:#444}
+}

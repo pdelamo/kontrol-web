@@ -1,0 +1,88 @@
+<section class="calc" id="calculadora" aria-label="Calculadora de escandallo">
+  <div class="envoltura">
+    <noscript><p class="calc-aviso">Para usar la calculadora, activa JavaScript en tu navegador.</p></noscript>
+    <div class="calc-ejemplo" data-ejemplo>
+      <p><b>Plato de ejemplo.</b> Los precios son inventados.</p>
+      <button class="boton" type="button" data-a="empezar">Empezar con el mío</button>
+    </div>
+    <div class="calc-vuelta" data-vuelta role="status" hidden><span></span><button type="button" data-a="deshacer">Deshacer</button></div>
+
+    <div class="calc-rejilla">
+      <div class="calc-izquierda">
+        <section class="calc-tarjeta" aria-labelledby="calc-t-plato">
+          <h2 id="calc-t-plato" class="calc-rotulo">El plato</h2>
+          <div class="calc-dos">
+            <label class="calc-campo"><span>Cómo se llama</span><input type="text" data-c="nombre" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="El nombre del plato"></label>
+            <div class="calc-campo"><label for="calc-raciones">Raciones</label>
+              <span class="calc-paso"><button type="button" data-paso-de="raciones" data-mas="-1" aria-label="Una ración menos">−</button><input id="calc-raciones" type="text" inputmode="decimal" data-c="raciones" maxlength="6" autocomplete="off" enterkeyhint="next"><button type="button" data-paso-de="raciones" data-mas="1" aria-label="Una ración más">+</button></span></div>
+          </div>
+          <p class="calc-pista">Pon lo que compras, no lo que queda limpio. Y el precio, sin IVA, como en tu albarán.</p>
+          <div class="calc-cabeza" aria-hidden="true"><span>Ingrediente</span><span>Cantidad</span><span>Precio</span><span>Cuesta</span></div>
+          <ul class="calc-lineas" data-lineas="plato"></ul>
+          <div class="calc-mas">
+            <button class="boton boton-borde" type="button" data-a="mas"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir ingrediente</button>
+            <button class="boton boton-borde" type="button" data-a="base"><svg class="icono" aria-hidden="true"><use href="#i-chef-hat"/></svg>Añadir un fondo o una salsa</button>
+          </div>
+        </section>
+        <div class="calc-bases" data-bases></div>
+      </div>
+
+      <section class="calc-tarjeta calc-resultado" aria-labelledby="calc-t-cuenta">
+        <h2 id="calc-t-cuenta" class="calc-rotulo">La cuenta</h2>
+        <p class="calc-grande"><span>Cada ración te cuesta</span><b data-r="racion">—</b><small><span data-r="total">—</span> <span data-r="entre">en total</span></small></p>
+        <p class="calc-aviso" data-r="aviso" hidden></p>
+        <div class="calc-dos calc-venta">
+          <label class="calc-campo"><span>Precio en tu carta</span><span class="calc-con"><input type="text" inputmode="decimal" data-c="carta" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="0,00"><small aria-hidden="true">€</small></span></label>
+          <label class="calc-campo"><span>IVA incluido</span><span class="calc-con"><input type="text" inputmode="decimal" data-c="iva" maxlength="5" autocomplete="off" enterkeyhint="done"><small aria-hidden="true">%</small></span></label>
+        </div>
+        <div class="calc-barra" data-barra aria-hidden="true"><i class="b-iva"></i><i class="b-coste"></i><i class="b-deja"></i></div>
+        <dl class="calc-datos">
+          <div><dt><i class="b-iva" aria-hidden="true"></i>IVA, que no es tuyo</dt><dd data-r="ivaEuros">—</dd></div>
+          <div><dt><i class="b-coste" aria-hidden="true"></i>Ingredientes</dt><dd data-r="racion">—</dd></div>
+          <div class="calc-deja"><dt><i class="b-deja" aria-hidden="true"></i><span data-r="dejaRotulo">Te deja cada ración</span></dt><dd data-r="deja">—</dd></div>
+          <div><dt>Margen, sin IVA</dt><dd data-r="margen">—</dd></div>
+        </dl>
+        <div class="calc-recomendado">
+          <div class="calc-campo"><label for="calc-objetivo">Margen que quieres</label>
+            <span class="calc-paso"><button type="button" data-paso-de="objetivo" data-mas="-5" aria-label="Cinco puntos menos">−</button><span class="calc-con"><input id="calc-objetivo" type="text" inputmode="decimal" data-c="objetivo" maxlength="5" autocomplete="off" enterkeyhint="done"><small aria-hidden="true">%</small></span><button type="button" data-paso-de="objetivo" data-mas="5" aria-label="Cinco puntos más">+</button></span></div>
+          <p class="calc-grande"><span>Precio recomendado en tu carta</span><b data-r="recomendado">—</b><small data-r="recomendadoSin"></small></p>
+          <button class="boton boton-borde" type="button" data-a="usar" hidden>Usar este precio</button>
+        </div>
+        <p class="calc-nota">Solo cuenta los ingredientes. De lo que te deja salen los sueldos, el alquiler y la luz.</p>
+        <p class="calc-oculto" role="status" data-decir></p>
+      </section>
+    </div>
+
+    <div class="calc-pie">
+      <p data-guardado>Se guarda solo, en este navegador. No se envía a ningún sitio.</p>
+      <div>
+        <button class="boton boton-borde" type="button" data-a="imprimir"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Imprimir</button>
+        <button class="boton boton-borde" type="button" data-a="nuevo" hidden>Plato nuevo</button>
+        <button class="boton boton-borde" type="button" data-a="ejemplo" hidden>Ver el ejemplo</button>
+      </div>
+    </div>
+    <p class="calc-cierre">Aquí los precios los escribes tú. En Kontrol salen de tus albaranes. <a href="/escandallos/">Mira cómo</a></p>
+  </div>
+
+  <template id="calc-molde-base">
+    <section class="calc-tarjeta calc-base">
+      <div class="calc-base-alto"><h2 class="calc-rotulo"><svg class="icono" aria-hidden="true"><use href="#i-chef-hat"/></svg>Un fondo o una salsa</h2><button type="button" class="calc-quitar" data-b="quitar" aria-label="Quitar este fondo o salsa"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="calc-dos">
+        <label class="calc-campo"><span>Cómo se llama</span><input type="text" data-b="nombre" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="Fondo de pescado, alioli…"></label>
+        <div class="calc-campo"><span>Cuánto sale</span><span class="calc-cuanto" data-b="unidad"><input type="text" inputmode="decimal" data-b="salen" maxlength="14" autocomplete="off" enterkeyhint="next" aria-label="Cuánto sale"></span></div>
+      </div>
+      <div class="calc-cabeza" aria-hidden="true"><span>Ingrediente</span><span>Cantidad</span><span>Precio</span><span>Cuesta</span></div>
+      <ul class="calc-lineas" data-lineas></ul>
+      <p class="calc-aviso" data-b="aviso" hidden></p>
+      <div class="calc-mas">
+        <button class="boton boton-borde" type="button" data-b="mas"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir ingrediente</button>
+        <p class="calc-base-suma">Todo, <b data-b="total">—</b>. Sale a <b data-b="precio">—</b> <span data-b="cada">el litro</span>.</p>
+      </div>
+      <button class="boton boton-borde" type="button" data-b="poner" hidden>Ponerlo en el plato</button>
+    </section>
+  </template>
+</section>
+<button class="calc-tira" type="button"><span>Cuesta <b data-t="racion">—</b></span><span><span data-t="dejaRotulo">Te deja</span> <b data-t="deja">—</b></span><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="calc-oculto">Ver la cuenta</span></button>
+<div id="hoja-escandallo"></div>
+<script src="/calculadora-escandallo/cuentas.js"></script>
+<script src="/calculadora-escandallo/calculadora.js"></script>
