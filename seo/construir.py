@@ -9,6 +9,9 @@ Qué hace:
     tal cual, más lo propio de estas páginas. Se SACAN de index.html cada vez que se ejecuta: si Luis o Pablo
     cambian la cabecera, el menú, los colores, los botones, las imágenes o el «Pide tu demo» de la portada, basta
     volver a ejecutar esto y las páginas los siguen (no hay que tocar nada a mano).
+  · web/calculadora-escandallo/index.html a partir de seo/calculadora/ (textos.md y herramienta.html), con la misma
+    plantilla. Lo demás de esa carpeta (cuentas.js, calculadora.js y calculadora.css) se edita a mano y aquí no se toca;
+    las cuentas se prueban con: node seo/calculadora/pruebas.mjs
   · web/sitemap.xml con todas las direcciones y su lastmod.
 
 Pablo, 18-nov-2026: SIN precios («nadie de la competencia los pone») y CORTAS como la portada: «solo lo necesario
@@ -51,6 +54,10 @@ NOMBRES = {
     "menorca-y-baleares": "Menorca y Baleares",
     "verifactu": "Verifactu",
 }
+
+# Páginas que son una herramienta y no un texto: tienen su propia función, pero salen en el sitemap y se pueden enlazar.
+HERRAMIENTAS = {"calculadora-escandallo": "Calculadora de escandallo"}
+CALCULADORA = RAIZ / "seo" / "calculadora"
 
 # Las imágenes que se pueden poner en la cabecera: las mismas de la portada (texto alternativo y tamaños salen de ahí).
 IMAGENES = {
@@ -304,6 +311,38 @@ CSS_PROPIO = r"""
 PALABRAS_PROHIBIDAS = [r"€", r"\bIA\b", r"inteligencia artificial", r"\bDAB\b", r"/precios", r"el mejor\b", r"\bel primero\b", r"\blíder"]
 
 
+# ───────────────────────────── Trozos que comparten todas ─────────────────────────────
+def preguntas(faq):
+    return (
+        '<section class="bloque preguntas-bloque" aria-labelledby="t-preguntas"><div class="envoltura">'
+        '<h2 id="t-preguntas" class="titular">Lo que nos suelen preguntar.</h2><div class="faq">%s</div></div></section>'
+        % "".join('<details><summary>%s<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>%s</details>'
+                  % (inline(q), "".join("<p>%s</p>" % inline(x) for x in a)) for q, a in faq)
+    )
+
+
+def sigue(enlaces):
+    nombres = {**NOMBRES, **HERRAMIENTAS}
+    return (
+        '<section class="sigue" aria-labelledby="t-sigue"><div class="envoltura"><h2 id="t-sigue">Más de Kontrol</h2><ul>%s</ul></div></section>'
+        % "".join('<li><a href="%s">%s<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>'
+                  % (u, esc(nombres[u.strip("/")])) for u in enlaces)
+    )
+
+
+def ld_migas(nombre, url):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Kontrol", "item": DOMINIO + "/"},
+        {"@type": "ListItem", "position": 2, "name": nombre, "item": url},
+    ]}
+
+
+def ld_preguntas(faq):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": plano(q), "acceptedAnswer": {"@type": "Answer", "text": " ".join(plano(x) for x in a)}}
+        for q, a in faq]}
+
+
 # ───────────────────────────── Una página ─────────────────────────────
 def figura(clave, piezas, nombre):
     if clave in ("ninguna", "", None) or clave == []:
@@ -385,7 +424,7 @@ def construir_pagina(ruta, piezas):
 
     enlaces = [enlace_interno(u) for u in meta["enlaces"]]
     for u in enlaces:
-        assert u.strip("/") in NOMBRES and u.strip("/") != slug, "%s: enlaza a una página que no vale: %s" % (n, u)
+        assert u.strip("/") in {**NOMBRES, **HERRAMIENTAS} and u.strip("/") != slug, "%s: enlaza a una página que no vale: %s" % (n, u)
 
     # Comprobaciones del encargo: largo y palabras que no pueden salir
     visible = [entradilla, titulo_puntos] + [x for q, a in puntos + faq for x in [q] + a]
@@ -418,32 +457,24 @@ def construir_pagina(ruta, piezas):
            "".join('<article class="punto"><h3>%s</h3>%s</article>' % (inline(q), "".join("<p>%s</p>" % inline(x) for x in a))
                    for q, a in puntos))
     )
-    faq_html = (
-        '<section class="bloque preguntas-bloque" aria-labelledby="t-preguntas"><div class="envoltura">'
-        '<h2 id="t-preguntas" class="titular">Lo que nos suelen preguntar.</h2><div class="faq">%s</div></div></section>'
-        % "".join('<details><summary>%s<svg class="icono" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>%s</details>'
-                  % (inline(q), "".join("<p>%s</p>" % inline(x) for x in a)) for q, a in faq)
-    )
-    sigue_html = (
-        '<section class="sigue" aria-labelledby="t-sigue"><div class="envoltura"><h2 id="t-sigue">Más de Kontrol</h2><ul>%s</ul></div></section>'
-        % "".join('<li><a href="%s">%s<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>'
-                  % (u, esc(NOMBRES[u.strip("/")])) for u in enlaces)
-    )
+    faq_html = preguntas(faq)
+    sigue_html = sigue(enlaces)
 
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Kontrol", "item": DOMINIO + "/"},
-            {"@type": "ListItem", "position": 2, "name": nombre, "item": url},
-        ]},
-        {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": plano(q), "acceptedAnswer": {"@type": "Answer", "text": " ".join(plano(x) for x in a)}}
-            for q, a in faq]},
+        ld_migas(nombre, url),
+        ld_preguntas(faq),
     ]}
 
     notas = "".join("\n" + c for c in previo)
     if meta.get("revisar"):
         notas += "\n<!-- REVISAR: %s -->" % meta["revisar"].replace("--", "—")
-    pagina = """<!doctype html>
+    pagina = montar(piezas, meta["title"], meta["description"], url, ld, notas, migas, cabecera, puntos_html, faq_html, sigue_html)
+    return slug, pagina, pendientes, avisos, palabras
+
+
+def montar(piezas, titulo, desc, url, ld, notas, migas, cabecera, puntos, faq, sigue_html, cabeza="", cuerpo=""):
+    """El armazón de todas las páginas: cabecera, menú, «Pide tu demo», agenda, pie y barra del móvil de la portada."""
+    return """<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -467,10 +498,10 @@ def construir_pagina(ruta, piezas):
 {ld}
 </script>
 {marca}
-<link rel="stylesheet" href="/paginas.css">
+<link rel="stylesheet" href="/paginas.css">{cabeza}
 </head>
 
-<body>
+<body{cuerpo}>
 {sprite}<a class="salta" href="#principal">Saltar al contenido</a>
 {cabecera_web}
 <div class="menu-velo" hidden></div>
@@ -496,19 +527,61 @@ def construir_pagina(ruta, piezas):
 </body>
 </html>
 """.format(
-        titulo=esc(meta["title"]), desc=html.escape(meta["description"], quote=True), url=url, og=OG_IMAGEN,
+        titulo=esc(titulo), desc=html.escape(desc, quote=True), url=url, og=OG_IMAGEN, cabeza=cabeza, cuerpo=cuerpo,
         ld=json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/"),
         marca=piezas["marca"], sprite=piezas["sprite"], cabecera_web=piezas["cabecera"], notas=notas, migas=migas,
-        cabecera=cabecera, puntos=puntos_html, faq=faq_html, contacto=piezas["contacto"], sigue=sigue_html,
+        cabecera=cabecera, puntos=puntos, faq=faq, contacto=piezas["contacto"], sigue=sigue_html,
         agenda=piezas["agenda"], pie=piezas["pie"], barra=piezas["barra"],
     )
-    return slug, pagina, pendientes, avisos, palabras
 
 
-def lastmod(rel):
-    """Fecha del último commit de ese fichero; hoy si aún no está subido o tiene cambios sin guardar."""
-    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
-    sucio = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
+# ───────────────────────────── La calculadora de escandallo ─────────────────────────────
+def construir_calculadora(piezas):
+    """Los textos, de seo/calculadora/textos.md (el mismo formato: entradilla, los pasos y las preguntas); la herramienta,
+    tal cual de seo/calculadora/herramienta.html. Lleva «€» en el ejemplo: es lo que calcula, no un precio de Kontrol."""
+    meta, cuerpo = leer_md(CALCULADORA / "textos.md")
+    slug = meta["slug"]
+    assert slug in HERRAMIENTAS
+    url, nombre = "%s/%s/" % (DOMINIO, slug), HERRAMIENTAS[slug]
+    entradilla, secciones = None, []
+    for t, d in bloques(cuerpo, "textos.md"):
+        if t == "h2":
+            secciones.append((d, []))
+        elif t == "h3":
+            secciones[-1][1].append([d, []])
+        elif secciones:
+            secciones[-1][1][-1][1].append(d)
+        else:
+            entradilla = d
+    (titulo_pasos, pasos), (_, faq) = secciones
+    assert len(meta["title"]) <= 60 and len(meta["description"]) <= 160 and len(pasos) == 4 and len(faq) in (3, 4)
+    migas = ('<nav class="migas" aria-label="Migas de pan"><ol><li><a href="/">Kontrol</a></li>'
+             '<li><span aria-current="page">%s</span></li></ol></nav>' % esc(nombre))
+    cabecera = ('<header class="pagina-cab sin-figura" id="inicio"><div class="pagina-cab-texto"><p class="antetitulo">%s</p>'
+                '<h1>%s</h1><p class="entradilla">%s</p></div></header>' % (inline(meta["etiqueta"]), inline(meta["h1"]), inline(entradilla)))
+    pasos_html = (
+        '<section class="calc-pasos" aria-labelledby="t-pasos"><div class="envoltura"><h2 id="t-pasos" class="titular">%s</h2><ol>%s</ol></div></section>'
+        % (inline(titulo_pasos), "".join('<li class="punto"><span class="n" aria-hidden="true">%d</span><h3>%s</h3>%s</li>'
+                                         % (i, inline(q), "".join("<p>%s</p>" % inline(x) for x in a)) for i, (q, a) in enumerate(pasos, 1)))
+    )
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebApplication", "name": nombre, "url": url, "description": meta["description"], "inLanguage": "es",
+         "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "Requiere JavaScript",
+         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+         "publisher": {"@type": "Organization", "name": "Kontrol", "url": DOMINIO + "/"}},
+        ld_migas(nombre, url),
+        ld_preguntas(faq),
+    ]}
+    herramienta = (CALCULADORA / "herramienta.html").read_text(encoding="utf-8").strip()
+    return slug, montar(piezas, meta["title"], meta["description"], url, ld, "", migas, cabecera, herramienta + "\n  " + pasos_html,
+                        preguntas(faq), sigue([enlace_interno(u) for u in meta["enlaces"]]),
+                        cabeza='\n<link rel="stylesheet" href="/%s/calculadora.css">' % slug, cuerpo=' class="pagina-calc"')
+
+
+def lastmod(*rel):
+    """Fecha del último commit de ese fichero (o ficheros); hoy si aún no está subido o tiene cambios sin guardar."""
+    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *rel], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
+    sucio = subprocess.run(["git", "status", "--porcelain", "--", *rel], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
     return HOY if (sucio or not r) else r
 
 
@@ -533,9 +606,13 @@ def main():
         todas.append(slug)
         print("%-26s %3d palabras%s" % (slug, palabras, ("   ⚠ " + "; ".join(avisos)) if avisos else ""))
         problemas += ["PENDIENTE (%s): %s" % (slug, p) for p in pend]
+    slug, pagina = construir_calculadora(piezas)
+    (WEB / slug).mkdir(exist_ok=True)
+    (WEB / slug / "index.html").write_text(pagina, encoding="utf-8")
+    print("%-26s herramienta" % slug)
     faltan = set(NOMBRES) - set(todas)
     assert not faltan, "faltan textos: %s" % faltan
-    sobran = [d.name for d in WEB.iterdir() if d.is_dir() and (d / "index.html").exists() and d.name not in NOMBRES]
+    sobran = [d.name for d in WEB.iterdir() if d.is_dir() and (d / "index.html").exists() and d.name not in {**NOMBRES, **HERRAMIENTAS}]
     assert not sobran, "hay páginas viejas en web/ que ya no se generan (bórralas): %s" % sobran
 
     # sitemap.xml: la portada y las páginas, con el día del último cambio de su texto
@@ -543,6 +620,10 @@ def main():
              % (DOMINIO, lastmod("web/index.html"))]
     for s in NOMBRES:
         filas.append('  <url><loc>%s/%s/</loc><lastmod>%s</lastmod></url>' % (DOMINIO, s, lastmod("seo/textos/%s.md" % s)))
+        if s == "escandallos":
+            c = "web/calculadora-escandallo/"
+            filas.append('  <url><loc>%s/calculadora-escandallo/</loc><lastmod>%s</lastmod></url>'
+                         % (DOMINIO, lastmod("seo/calculadora", c + "cuentas.js", c + "calculadora.js", c + "calculadora.css")))
     (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n'
                                      % "\n".join(filas), encoding="utf-8")
     for p in problemas:

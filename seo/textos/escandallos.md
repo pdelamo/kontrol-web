@@ -6,9 +6,9 @@ etiqueta: Para negocios con cocina
 h1: Programa de escandallos: lo que te cuesta cada plato y lo que te deja
 imagen: tarjeta-platos
 enlaces:
+  - /calculadora-escandallo
   - /facturas-y-albaranes
   - /almacen-y-merma
-  - /ventas-y-cierres-de-caja
 ---
 
 Kontrol es un programa de escandallos que calcula lo que cuesta cada plato de tu carta con el precio de tu último albarán. Si un proveedor cambia un precio, el coste del plato se pone al día solo.

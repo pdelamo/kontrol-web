@@ -43,6 +43,7 @@ Al mes, sin IVA y sin permanencia. Un papel es una factura o un albarán.
 ## Páginas
 
 - [Escandallos](https://kontrolapp.es/escandallos/): programa de escandallos que da el coste de cada plato y lo que deja, con el precio del último albarán.
+- [Calculadora de escandallo](https://kontrolapp.es/calculadora-escandallo/): gratis y sin registro. Coste por ración con sus fondos y salsas, margen sin IVA y precio de carta.
 - [Facturas y albaranes](https://kontrolapp.es/facturas-y-albaranes/): se digitalizan con una foto, con aviso de los errores en el precio y lo de la gestoría listo.
 - [Almacén y merma](https://kontrolapp.es/almacen-y-merma/): recuentos con el móvil, lo que debería quedar y cómo se calcula la merma.
 - [Personal y nóminas](https://kontrolapp.es/personal-y-nominas/): la ficha de cada persona con su contrato y sus nóminas, horarios, fichajes, vacaciones y bajas, y lo que cuesta cada empleado.
