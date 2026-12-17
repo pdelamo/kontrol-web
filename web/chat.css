@@ -1,0 +1,122 @@
+@charset "utf-8";
+/* Tema de kontrolapp.es («Pino claro»). Toma las variables de la web, que ya cambian solas en modo oscuro. */
+.cw{
+  --cw-texto:var(--texto,#233229);
+  --cw-suave:var(--texto-2,#636F62);
+  --cw-tenue:var(--texto-2,#636F62);
+  --cw-fondo:var(--superficie,#FAF9F6);
+  --cw-cabecera-fondo:var(--fondo,#F5F1EA);
+  --cw-borde:var(--borde,#DAD8CE);
+  --cw-encima:color-mix(in srgb,var(--texto,#233229) 7%,transparent);
+  --cw-agente-fondo:color-mix(in srgb,var(--boton,#5C7A5E) 12%,var(--superficie,#FAF9F6));
+  --cw-agente-borde:color-mix(in srgb,var(--boton,#5C7A5E) 26%,var(--superficie,#FAF9F6));
+  --cw-agente-texto:var(--texto,#233229);
+  --cw-visitante-fondo:var(--fondo,#F5F1EA);
+  --cw-visitante-borde:var(--borde,#DAD8CE);
+  --cw-visitante-texto:var(--texto,#233229);
+  --cw-enlace:var(--acento-texto,#516C53);
+  --cw-foco:var(--acento,#5C7A5E);
+  --cw-vivo:var(--acento,#5C7A5E);
+  --cw-avatar-fondo:var(--boton,#5C7A5E);
+  --cw-avatar-texto:var(--boton-texto,#FFFFFF);
+  --cw-avatar-sombra:inset 0 1px 0 color-mix(in srgb,var(--luz,#FFFFFF) 30%,transparent),0 6px 14px -8px color-mix(in srgb,var(--boton,#5C7A5E) 80%,transparent);
+  --cw-chip-fondo:var(--superficie,#FAF9F6);
+  --cw-chip-borde:var(--borde-fuerte,#BEC0B6);
+  --cw-chip-borde-encima:var(--acento,#5C7A5E);
+  --cw-campo-fondo:var(--fondo,#F5F1EA);
+  --cw-campo-borde:var(--borde-fuerte,#BEC0B6);
+  --cw-boton-fondo:var(--boton,#5C7A5E) linear-gradient(to bottom,color-mix(in srgb,var(--luz,#FFFFFF) 20%,transparent),transparent 60%);
+  --cw-boton-texto:var(--boton-texto,#FFFFFF);
+  --cw-boton-sombra:inset 0 1px 0 color-mix(in srgb,var(--luz,#FFFFFF) 30%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--sombra,#0C140F) 12%,transparent),0 2px 3px -1px color-mix(in srgb,var(--boton,#5C7A5E) 60%,transparent),0 14px 26px -12px color-mix(in srgb,var(--boton,#5C7A5E) 75%,transparent);
+  --cw-boton-sombra-s:inset 0 1px 0 color-mix(in srgb,var(--luz,#FFFFFF) 30%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--sombra,#0C140F) 12%,transparent),0 2px 3px -1px color-mix(in srgb,var(--boton,#5C7A5E) 60%,transparent);
+  --cw-radio:var(--radio,22px);
+  --cw-sombra:0 30px 70px -24px color-mix(in srgb,var(--sombra,#0C140F) 45%,transparent),0 12px 24px -16px color-mix(in srgb,var(--sombra,#0C140F) 30%,transparent);
+  --cw-curva:var(--curva,cubic-bezier(.16,1,.3,1));
+}
+
+/* Chat de la web: la burbuja y su ventana. Todo cuelga de .cw y toma los colores de las variables --cw-*
+   del tema de cada web (van delante, en este mismo fichero). Lo genera construir_web.py. */
+.cw{position:fixed;z-index:42;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--cw-abajo,0px) + max(16px,env(safe-area-inset-bottom)));color:var(--cw-texto);font:inherit;line-height:1.45;-webkit-font-smoothing:antialiased;transition:bottom .35s var(--cw-curva)}
+/* Abierto, va por encima de todo: cabeceras fijas de la web (Kontrol usa z-index 50), barras y menús. Los <dialog> de la web siguen por encima. */
+.cw-con-ventana .cw{z-index:2147483000}
+.cw *,.cw *::before,.cw *::after{box-sizing:border-box}
+.cw-icono{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cw-solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cw :focus-visible{outline:3px solid var(--cw-foco);outline-offset:2px}
+.cw [hidden]{display:none!important}
+
+/* ---------- La burbuja ---------- */
+.cw-lanzador{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 18px;border:0;border-radius:999px;font:inherit;font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;color:var(--cw-boton-texto);background:var(--cw-boton-fondo);box-shadow:var(--cw-boton-sombra);transition:transform .2s var(--cw-curva),box-shadow .2s var(--cw-curva),opacity .25s,visibility .25s}
+.cw-apartada .cw-lanzador{opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none}
+.cw-lanzador .cw-icono{width:22px;height:22px;stroke-width:2}
+@media (hover:hover){.cw-lanzador:hover{transform:translateY(-2px);box-shadow:var(--cw-boton-sombra-encima,var(--cw-boton-sombra))}}
+.cw-lanzador:active{transform:translateY(2px)}
+.cw-abierto .cw-lanzador{display:none}
+@media (max-width:420px){.cw-lanzador{min-height:52px;padding:0 18px 0 15px;font-size:.9375rem}}
+
+/* ---------- La ventana ---------- */
+.cw-ventana{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;width:min(400px,calc(100vw - 32px));height:min(660px,calc(100dvh - 32px));overflow:hidden;border-radius:var(--cw-radio);background:var(--cw-fondo);border:1px solid var(--cw-borde);box-shadow:var(--cw-sombra);animation:cw-aparece .32s var(--cw-curva) both;transform-origin:100% 100%}
+@keyframes cw-aparece{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@media (max-width:599px){
+  .cw-ventana{top:var(--cw-arriba,0px);left:0;right:0;bottom:auto;width:100%;height:var(--cw-alto,100dvh);border:0;border-radius:0;animation-name:cw-sube}
+  html.cw-con-ventana,html.cw-con-ventana body{overflow:hidden}
+}
+@keyframes cw-sube{from{opacity:0;transform:translateY(24px)}}
+
+.cw-cabecera{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px;background:var(--cw-cabecera-fondo);border-bottom:1px solid var(--cw-borde)}
+.cw-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;color:var(--cw-avatar-texto);background:var(--cw-avatar-fondo);box-shadow:var(--cw-avatar-sombra,none)}
+.cw-avatar .cw-icono{width:21px;height:21px}
+.cw-nombres{min-width:0;flex:1}
+.cw-titulo{margin:0;font-size:1.0625rem;font-weight:800;letter-spacing:-.015em;line-height:1.2;color:var(--cw-texto)}
+.cw-titulo:focus{outline:none}
+.cw-sub{display:flex;align-items:center;gap:7px;margin:3px 0 0;font-size:.8125rem;line-height:1.3;color:var(--cw-suave)}
+.cw-sub::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--cw-vivo);box-shadow:0 0 0 3px color-mix(in srgb,var(--cw-vivo) 22%,transparent)}
+.cw-cerrar{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--cw-suave);cursor:pointer;transition:background-color .2s,color .2s}
+.cw-cerrar .cw-icono{width:22px;height:22px}
+@media (hover:hover){.cw-cerrar:hover{background:var(--cw-encima);color:var(--cw-texto)}}
+
+.cw-mensajes{flex:1;display:flex;flex-direction:column;gap:10px;margin:0;padding:18px 14px 10px;list-style:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cw-mensajes:focus-visible{outline-offset:-3px}
+.cw-msg{max-width:88%;padding:11px 15px;border-radius:18px;border:1px solid transparent;font-size:.9375rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;animation:cw-llega .3s var(--cw-curva) both}
+@keyframes cw-llega{from{opacity:0;transform:translateY(6px)}}
+.cw-agente{align-self:flex-start;color:var(--cw-agente-texto);background:var(--cw-agente-fondo);border-color:var(--cw-agente-borde);border-bottom-left-radius:6px}
+.cw-visitante{align-self:flex-end;color:var(--cw-visitante-texto);background:var(--cw-visitante-fondo);border-color:var(--cw-visitante-borde);border-bottom-right-radius:6px}
+.cw-msg a{color:var(--cw-enlace);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cw-accion{align-self:flex-start;margin:-2px 0 4px;animation:cw-llega .3s var(--cw-curva) .08s both}
+.cw-boton{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:0;border-radius:999px;font:inherit;font-size:.9375rem;font-weight:700;letter-spacing:-.005em;line-height:1.15;text-align:left;text-decoration:none;cursor:pointer;color:var(--cw-boton-texto);background:var(--cw-boton-fondo);box-shadow:var(--cw-boton-sombra-s,var(--cw-boton-sombra));transition:transform .2s var(--cw-curva)}
+.cw-boton .cw-icono{width:18px;height:18px;stroke-width:2.2;transition:transform .2s var(--cw-curva)}
+@media (hover:hover){.cw-boton:hover{transform:translateY(-1px)}.cw-boton:hover .cw-icono{transform:translateX(3px)}}
+.cw-boton:active{transform:translateY(1px)}
+
+.cw-escribiendo{align-self:flex-start;display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:.875rem;color:var(--cw-suave)}
+.cw-puntos{display:inline-flex;gap:4px;padding:10px 12px;border-radius:14px;background:var(--cw-agente-fondo);border:1px solid var(--cw-agente-borde)}
+.cw-puntos i{width:6px;height:6px;border-radius:50%;background:var(--cw-vivo);animation:cw-salta 1.1s ease-in-out infinite}
+.cw-puntos i:nth-child(2){animation-delay:.15s}
+.cw-puntos i:nth-child(3){animation-delay:.3s}
+@keyframes cw-salta{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+.cw-sugerencias{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 12px}
+.cw-chip{min-height:44px;padding:9px 15px;border-radius:999px;font:inherit;font-size:.875rem;font-weight:600;line-height:1.25;text-align:left;cursor:pointer;color:var(--cw-texto);background:var(--cw-chip-fondo);border:1px solid var(--cw-chip-borde);transition:background-color .2s,border-color .2s,transform .2s var(--cw-curva)}
+@media (hover:hover){.cw-chip:hover{background:var(--cw-encima);border-color:var(--cw-chip-borde-encima,var(--cw-chip-borde))}}
+.cw-chip:active{transform:translateY(1px)}
+
+.cw-form{position:relative;display:flex;align-items:flex-end;gap:8px;padding:10px 12px 8px;background:var(--cw-fondo);border-top:1px solid var(--cw-borde)}
+.cw-campo{flex:1;min-width:0;min-height:48px;max-height:132px;margin:0;padding:13px 15px;resize:none;border-radius:16px;border:1px solid var(--cw-campo-borde);background:var(--cw-campo-fondo);color:var(--cw-texto);font:inherit;font-size:16px;line-height:1.35;transition:border-color .2s}
+.cw-campo::placeholder{color:var(--cw-tenue);opacity:1}
+.cw-campo:focus{outline:none;border-color:var(--cw-foco)}
+.cw-campo:focus-visible{outline:none}
+.cw-campo:disabled{opacity:.55}
+.cw-enviar{display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;cursor:pointer;color:var(--cw-boton-texto);background:var(--cw-boton-fondo);box-shadow:var(--cw-boton-sombra-s,var(--cw-boton-sombra));transition:opacity .2s,transform .2s var(--cw-curva)}
+.cw-enviar .cw-icono{width:21px;height:21px;stroke-width:2.3}
+.cw-enviar:disabled{opacity:.4;cursor:default;box-shadow:none}
+.cw-enviar:not(:disabled):active{transform:scale(.94)}
+.cw-cuenta{position:absolute;right:74px;top:-22px;padding:2px 8px;border-radius:999px;font-size:.75rem;color:var(--cw-suave);background:var(--cw-fondo)}
+.cw-pie{margin:0;padding:2px 16px calc(10px + env(safe-area-inset-bottom));font-size:.75rem;line-height:1.4;color:var(--cw-tenue);background:var(--cw-fondo)}
+.cw-pie a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (min-width:600px){.cw-pie{padding-bottom:12px}}
+.cw-cerrado .cw-form{opacity:.6}
+
+@media (prefers-reduced-motion:reduce){
+  .cw,.cw *{animation:none!important;transition:none!important}
+}
+@media print{.cw{display:none}}

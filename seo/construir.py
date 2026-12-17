@@ -499,6 +499,8 @@ def montar(piezas, titulo, desc, url, ld, notas, migas, cabecera, puntos, faq, s
 </script>
 {marca}
 <link rel="stylesheet" href="/paginas.css">{cabeza}
+<link rel="stylesheet" href="/chat.css" data-chat-web>
+<script src="/chat.js" defer data-chat-web></script>
 </head>
 
 <body{cuerpo}>

@@ -14,6 +14,15 @@ por un nginx detrás del Traefik del VPS. De momento es un borrador para enseña
 cd /root && git clone https://github.com/pdelamo/kontrol-web.git && cd kontrol-web && docker compose -p kontrolweb -f docker-compose.kontrolweb.yml up -d
 ```
 
+**El chat de Teresa:** `web/chat.js` y `web/chat.css` llegan ya montados desde la carpeta del chat de Kontrol (`Kontrol/chat-web`, fuera de este repo): aquí no se editan a mano y aquí no van nunca sus instrucciones. Los cargan dos líneas, justo antes de `</head>`, en `web/index.html` y en la plantilla de `seo/construir.py` (así las llevan también las páginas que genera):
+
+```
+<link rel="stylesheet" href="/chat.css" data-chat-web>
+<script src="/chat.js" defer data-chat-web></script>
+```
+
+Si llega otra portada (los zips de Luis), hay que volver a ponerlas en su `index.html`.
+
 **Cada versión nueva:** `cd /root/kontrol-web && git pull` (no hay nada que construir ni reiniciar).
 
 DNS (Hostinger): en kontrolapp.es, **A** `@` → `187.124.113.210` y **CNAME** `www` → `kontrolapp.es`; en delamotech.es, el **A** `kontrol` → `187.124.113.210` se deja (redirige).
